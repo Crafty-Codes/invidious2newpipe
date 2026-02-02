@@ -16,7 +16,7 @@ type NewPipe struct {
 	Subscriptions  []Subscription `json:"subscriptions"`
 }
 type Subscription struct {
-	ServiceId string `json:"service_id"`
+	ServiceId int    `json:"service_id"`
 	Url       string `json:"url"`
 	Name      string `json:"name"`
 }
@@ -47,16 +47,16 @@ func main() {
 
 	var newpipe NewPipe
 
-	newpipe.AppVersion = ""
-	newpipe.AppVersion_ini = 0
+	newpipe.AppVersion = "0.28.2"
+	newpipe.AppVersion_ini = 1007
 	newpipe.Subscriptions = []Subscription{}
 
 	for i, channelId := range invidious.Subscriptions {
 		var subscription Subscription
-		subscription.ServiceId = "0"
+		subscription.ServiceId = 0
 		subscription.Name = fmt.Sprint(i)
 
-		subscription.Url = "https://www.YouTube.com/channel/" + channelId
+		subscription.Url = "https://www.youtube.com/channel/" + channelId
 
 		newpipe.Subscriptions = append(newpipe.Subscriptions, subscription)
 	}
